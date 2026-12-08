@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1b33">
+  <meta name="description" content="沿产业链比较 A 股公司的技术、交付和经营实力，查看年报证据与行情、季报快照。">
+  <title>A 股产业实力榜</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#macro" aria-label="A 股产业实力榜首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><small>A 股</small><strong>产业实力榜</strong></span>
+    </a>
+    <nav class="board-nav" aria-label="全市场行业榜单">
+      <div class="nav-group" data-group="overview">
+        <button type="button" class="nav-group-toggle" aria-expanded="true"><span>总榜与全景图</span><span class="nav-group-caret" aria-hidden="true"></span></button>
+        <div class="nav-group-items">
+          <a href="#macro" data-macro="true"><span class="nav-icon macro-icon" aria-hidden="true"></span>宏观全景驾驶舱</a>
+          <a href="#all-market" data-board="all-market"><span class="nav-icon grid-icon" aria-hidden="true"></span>全市场总榜</a>
+          <a href="#screener" data-screener="true"><span class="nav-icon screener-icon" aria-hidden="true"></span>多因子选股筛子</a>
+          <a href="#watchlist" data-watchlist="true"><span class="nav-icon watch-icon" aria-hidden="true"></span>自选与研究库<span class="nav-pill-count" id="nav-watch-count" hidden>0</span></a>
+          <a href="#semiconductor" id="chain-navigation" data-chain="semiconductor"><span class="nav-icon chain-icon" aria-hidden="true"></span>半导体产业链</a>
+          <a href="#optics-chain" id="optics-chain-navigation" data-chain="optics"><span class="nav-icon optics-icon" aria-hidden="true"></span>光通信产业链</a>
+          <a href="#manufacturing-chain" data-chain="manufacturing"><span class="nav-icon mfg-icon" aria-hidden="true"></span>高端制造全景图</a>
+          <a href="#cycle-chain" data-chain="cycle"><span class="nav-icon foundry-icon" aria-hidden="true"></span>顺周期传导总图</a>
+          <a href="#power-chain" data-chain="power"><span class="nav-icon power-icon" aria-hidden="true"></span>电力与储能链</a>
+          <a href="#robotics-chain" data-chain="robotics"><span class="nav-icon chip-icon" aria-hidden="true"></span>机器人产业链</a>
+          <a href="#healthcare-chain" data-chain="healthcare"><span class="nav-icon material-icon" aria-hidden="true"></span>医药与器械链</a>
+          <a href="#consumer-chain" data-chain="consumer"><span class="nav-icon consumer-icon" aria-hidden="true"></span>大消费全景图</a>
+          <a href="#finance-chain" data-chain="finance"><span class="nav-icon finance-icon" aria-hidden="true"></span>大金融全景图</a>
+        </div>
+      </div>
+
+      <div class="nav-group" data-group="manufacturing">
+        <button type="button" class="nav-group-toggle" aria-expanded="true"><span>高端制造出海</span><span class="nav-group-caret" aria-hidden="true"></span></button>
+        <div class="nav-group-items">
+          <a href="#manufacturing-total" data-board="manufacturing-total"><span class="nav-icon mfg-icon" aria-hidden="true"></span>高端制造总榜</a>
+          <a href="#auto-ev" data-board="auto-ev"><span class="nav-icon mfg-icon" aria-hidden="true"></span>汽车整车与智驾</a>
+          <a href="#defense" data-board="defense"><span class="nav-icon mfg-icon" aria-hidden="true"></span>国防军工与航天</a>
+          <a href="#machinery" data-board="machinery"><span class="nav-icon mfg-icon" aria-hidden="true"></span>工程机械与轨交</a>
+          <a href="#power-grid" data-board="power-grid"><span class="nav-icon power-icon" aria-hidden="true"></span>电力电网与储能</a>
+          <a href="#robotics" data-board="robotics"><span class="nav-icon chip-icon" aria-hidden="true"></span>机器人与自动化</a>
+        </div>
+      </div>
+
+      <div class="nav-group" data-group="cycle">
+        <button type="button" class="nav-group-toggle" aria-expanded="true"><span>顺周期与资源基建</span><span class="nav-group-caret" aria-hidden="true"></span></button>
+        <div class="nav-group-items">
+          <a href="#cycle-total" data-board="cycle-total"><span class="nav-icon foundry-icon" aria-hidden="true"></span>顺周期与基建总榜</a>
+          <a href="#chemicals" data-board="chemicals"><span class="nav-icon material-icon" aria-hidden="true"></span>化工与新材料</a>
+          <a href="#building" data-board="building"><span class="nav-icon server-icon" aria-hidden="true"></span>建材与基建央企</a>
+          <a href="#transport-util" data-board="transport-util"><span class="nav-icon foundry-icon" aria-hidden="true"></span>交运物流与公用</a>
+          <a href="#resources" data-board="resources"><span class="nav-icon foundry-icon" aria-hidden="true"></span>红利与资源周期</a>
+        </div>
+      </div>
+
+      <div class="nav-group" data-group="finance">
+        <button type="button" class="nav-group-toggle" aria-expanded="true"><span>大金融板块</span><span class="nav-group-caret" aria-hidden="true"></span></button>
+        <div class="nav-group-items">
+          <a href="#finance-total" data-board="finance-total"><span class="nav-icon finance-icon" aria-hidden="true"></span>大金融总榜</a>
+          <a href="#banks" data-board="banks"><span class="nav-icon finance-icon" aria-hidden="true"></span>银行</a>
+          <a href="#brokers" data-board="brokers"><span class="nav-icon finance-icon" aria-hidden="true"></span>券商与金融科技</a>
+          <a href="#insurance" data-board="insurance"><span class="nav-icon finance-icon" aria-hidden="true"></span>保险</a>
+        </div>
+      </div>
+
+      <div class="nav-group" data-group="consumer">
+        <button type="button" class="nav-group-toggle" aria-expanded="true"><span>大消费与医药</span><span class="nav-group-caret" aria-hidden="true"></span></button>
+        <div class="nav-group-items">
+          <a href="#consumer-total" data-board="consumer-total"><span class="nav-icon consumer-icon" aria-hidden="true"></span>大消费总榜</a>
+          <a href="#liquor" data-board="liquor"><span class="nav-icon consumer-icon" aria-hidden="true"></span>白酒</a>
+          <a href="#beverage-dairy" data-board="beverage-dairy"><span class="nav-icon consumer-icon" aria-hidden="true"></span>饮料乳品与啤酒</a>
+          <a href="#food-snack" data-board="food-snack"><span class="nav-icon consumer-icon" aria-hidden="true"></span>食品调味与零食</a>
+          <a href="#appliances" data-board="appliances"><span class="nav-icon consumer-icon" aria-hidden="true"></span>家电与消费出海</a>
+          <a href="#home-apparel" data-board="home-apparel"><span class="nav-icon consumer-icon" aria-hidden="true"></span>家居轻工与纺服</a>
+          <a href="#beauty-pet" data-board="beauty-pet"><span class="nav-icon consumer-icon" aria-hidden="true"></span>美妆医美与宠物</a>
+          <a href="#retail-gold" data-board="retail-gold"><span class="nav-icon consumer-icon" aria-hidden="true"></span>黄金珠宝与零售</a>
+          <a href="#agri-travel" data-board="agri-travel"><span class="nav-icon consumer-icon" aria-hidden="true"></span>农牧与出行文旅</a>
+          <a href="#healthcare" data-board="healthcare"><span class="nav-icon material-icon" aria-hidden="true"></span>医药与高端器械</a>
+        </div>
+      </div>
+
+      <div class="nav-group" data-group="tech">
+        <button type="button" class="nav-group-toggle" aria-expanded="true"><span>硬科技与 TMT</span><span class="nav-group-caret" aria-hidden="true"></span></button>
+        <div class="nav-group-items">
+          <a href="#tech" data-board="tech"><span class="nav-icon grid-icon" aria-hidden="true"></span>科技与 TMT 总榜</a>
+          <a href="#semiconductor-total" data-board="semiconductor-total"><span class="nav-icon chip-icon" aria-hidden="true"></span>半导体总榜</a>
+          <a href="#equipment" data-board="equipment"><span class="nav-icon chip-icon" aria-hidden="true"></span>半导体设备</a>
+          <a href="#materials" data-board="materials"><span class="nav-icon material-icon" aria-hidden="true"></span>半导体材料</a>
+          <a href="#computing" data-board="computing"><span class="nav-icon computing-icon" aria-hidden="true"></span>算力芯片</a>
+          <a href="#memory" data-board="memory"><span class="nav-icon memory-icon" aria-hidden="true"></span>存储芯片</a>
+          <a href="#analog-power" data-board="analog-power"><span class="nav-icon power-icon" aria-hidden="true"></span>模拟与功率</a>
+          <a href="#foundry" data-board="foundry"><span class="nav-icon foundry-icon" aria-hidden="true"></span>晶圆代工</a>
+          <a href="#packaging" data-board="packaging"><span class="nav-icon package-icon" aria-hidden="true"></span>封装测试</a>
+          <a href="#optics" data-board="optics"><span class="nav-icon optics-icon" aria-hidden="true"></span>光通信</a>
+          <a href="#pcb" data-board="pcb"><span class="nav-icon pcb-icon" aria-hidden="true"></span>高端 PCB</a>
+          <a href="#servers" data-board="servers"><span class="nav-icon server-icon" aria-hidden="true"></span>数据中心服务器</a>
+          <a href="#telecom-ai" data-board="telecom-ai"><span class="nav-icon computing-icon" aria-hidden="true"></span>电信运营商与 AI 软件</a>
+          <a href="#consumer-elec" data-board="consumer-elec"><span class="nav-icon package-icon" aria-hidden="true"></span>消费电子与光电安防</a>
+          <a href="#media-game" data-board="media-game"><span class="nav-icon optics-icon" aria-hidden="true"></span>传媒游戏与数字营销</a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="dashboard">
+    <header class="topbar">
+      <p class="breadcrumb"><a href="#semiconductor" id="chain-return" hidden>产业链图</a><span id="breadcrumb-root">全市场榜单</span><span class="breadcrumb-divider" aria-hidden="true">/</span><strong id="breadcrumb">半导体设备</strong></p>
+      <div class="header-actions">
+        <span class="report-label" id="report-label"><span class="report-dot" aria-hidden="true"></span>2025 年报</span>
+        <button class="button outline" type="button" id="method-button" aria-haspopup="dialog">评分规则</button>
+      </div>
+    </header>
+
+    <section class="board-intro" aria-labelledby="board-title">
+      <div class="intro-copy">
+        <h1 id="board-title">半导体设备</h1>
+        <p id="board-description">沿晶圆制造流程看设备公司实力，从刻蚀、薄膜沉积到检测与量测。</p>
+        <div class="board-meta" id="board-meta"></div>
+      </div>
+      <div class="weight-summary" id="weight-summary"></div>
+    </section>
+
+    <div class="macro-content" id="macro-content" hidden></div>
+    <div class="screener-content" id="screener-content" hidden></div>
+    <div class="watchlist-content" id="watchlist-content" hidden></div>
+    <div class="chain-content" id="chain-content" hidden></div>
+
+    <nav class="track-nav" id="track-nav" aria-label="细分赛道榜"></nav>
+
+    <section class="leaders" aria-labelledby="leaders-heading">
+      <div class="section-heading">
+        <h2 id="leaders-heading">榜单前三</h2>
+        <div class="leader-controls">
+          <span id="leader-caption" class="caption">按综合实力排序</span>
+          <div class="score-mode-switch" id="score-mode-switch" role="group" aria-label="跨行业评分口径" hidden>
+            <button type="button" class="score-mode-btn active" data-score-mode="absolute" title="按统一财报绝对标尺计算 1,000 分">绝对分</button>
+            <button type="button" class="score-mode-btn" data-score-mode="relative" title="对经营分做 55% 板块内相对校准，消除银行与制造净利率先天差异">跨行业校准</button>
+          </div>
+          <button class="button outline" type="button" id="quadrant-toggle" hidden>实力×增速四象限</button>
+          <button class="button compare-button" type="button" id="leader-compare" aria-haspopup="dialog" hidden>和第二名比</button>
+        </div>
+      </div>
+      <div id="leader-cards" class="leader-cards"></div>
+    </section>
+
+    <section id="quadrant-section" class="quadrant-section" hidden></section>
+
+    <section class="rankings" aria-labelledby="rankings-heading">
+      <div class="table-heading">
+        <div class="table-title">
+          <h2 id="rankings-heading">完整榜单</h2>
+          <span class="caption" id="result-count" role="status"></span>
+        </div>
+        <div class="table-controls">
+          <select id="sort-select" class="sort-select" aria-label="排序方式">
+            <option value="score">按实力评分</option>
+            <option value="mcap">按总市值降序</option>
+            <option value="drawdown">按回撤最深</option>
+            <option value="growth">按同期营收增速</option>
+            <option value="pe">按 PE(TTM) 升序</option>
+          </select>
+          <label class="search">
+            <span class="search-mark" aria-hidden="true"></span>
+            <input id="company-search" type="search" aria-label="搜索公司或代码" placeholder="公司名或代码" autocomplete="off">
+          </label>
+        </div>
+      </div>
+      <div class="filter-bar" id="filter-bar"></div>
+      <div class="table-wrap">
+        <table id="ranking-table">
+          <thead>
+            <tr>
+              <th scope="col">名次</th>
+              <th scope="col">公司</th>
+              <th scope="col" class="position-column">上榜理由</th>
+              <th scope="col" id="table-metric" class="metric-column">营收（亿元）</th>
+              <th scope="col" class="market-column">市值 / PE / 回撤</th>
+              <th scope="col" id="growth-heading" class="growth-column">季报同比</th>
+              <th scope="col" class="score-column">评分</th>
+              <th scope="col" class="action-column">PK</th>
+            </tr>
+          </thead>
+          <tbody id="ranking-body"></tbody>
+        </table>
+      </div>
+      <p class="no-results" id="no-results" hidden>当前筛选条件下没有匹配的公司。试试切换筛选标签或搜索关键词。</p>
+      <p class="table-note" id="table-note"></p>
+    </section>
+    <noscript><p>启用 JavaScript 后可查看榜单并打开公司详情。</p></noscript>
+  </main>
+
+  <div id="pk-bar" class="pk-bar" hidden aria-live="polite"></div>
+
+  <dialog id="details" class="panel" aria-labelledby="panel-title">
+    <div class="panel-shell">
+      <header class="panel-header">
+        <span id="panel-label">公司详情</span>
+        <form method="dialog">
+          <button class="button close-button" aria-label="关闭详情" autofocus>×</button>
+        </form>
+      </header>
+      <div class="panel-content" id="panel-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>

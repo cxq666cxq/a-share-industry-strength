@@ -1,0 +1,12 @@
+[build]
+  publish = "dist"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, no-cache"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, no-cache"
