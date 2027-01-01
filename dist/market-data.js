@@ -4972,7 +4972,7 @@ export const marketData = {
   "002304": {
     "exchange": "深交所 · 主板",
     "tradeDate": "2026-12-31",
-    "quoteTime": "16:14:21",
+    "quoteTime": "16:15:00",
     "price": 39.57,
     "marketCap": 596.1,
     "capBand": "500–1,000 亿元",
@@ -11892,7 +11892,7 @@ export const marketData = {
   "002236": {
     "exchange": "深交所 · 主板",
     "tradeDate": "2026-12-31",
-    "quoteTime": "16:15:00",
+    "quoteTime": "16:14:48",
     "price": 15.26,
     "marketCap": 498.89,
     "capBand": "200–500 亿元",
